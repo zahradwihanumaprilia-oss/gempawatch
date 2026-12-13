@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div><h1>Dashboard</h1><p>Ringkasan gempa bumi di Indonesia.</p></div>
+  {% if has_data %}{% include "_filter.html" %}{% endif %}
+</div>
+
+{% if not has_data %}{% include "_empty.html" %}{% else %}
+<div class="grid g4">
+  <div class="card kpi"><div class="l">Total gempa</div><div class="v">{{ kpi.total|angka }}</div><div class="s">kejadian tercatat</div></div>
+  <div class="card kpi"><div class="l">Rata-rata per hari</div><div class="v">{{ kpi.per_hari|angka(1) }}</div><div class="s">gempa setiap hari</div></div>
+  <div class="card kpi hot"><div class="l">Magnitudo tertinggi</div><div class="v">{{ kpi.mag_max|angka(1) }}</div><div class="s">{{ kpi.mag_max_wilayah }}</div></div>
+  <div class="card kpi"><div class="l">Kedalaman rata-rata</div><div class="v">{{ kpi.depth_avg|angka(1) }} <small>km</small></div><div class="s">dari permukaan bumi</div></div>
+</div>
+
+<section class="card dark stack">
+  <h3>Sebaran titik gempa</h3>
+  <p class="hint">Titik makin besar dan makin merah berarti makin kuat. Ditampilkan sampel acak hingga 6.000 titik agar peta tetap ringan.</p>
+  <div id="chart-peta" class="chart"></div>
+</section>
+
+<div class="grid g2 stack">
+  <section class="card">
+    <h3>Jumlah gempa per tahun</h3>
+    <p class="hint">Tahun pertama dan terakhir bisa belum penuh.</p>
+    <div id="chart-tahun" class="chart"></div>
+  </section>
+  <section class="card">
+    <h3>10 gempa terkuat</h3>
+    <p class="hint">Diurutkan berdasarkan magnitudo.</p>
+    <div class="scroll"><table class="tbl">
+      <thead><tr><th>Tanggal</th><th>Wilayah</th><th class="n">Mag</th><th class="n">Dalam (km)</th></tr></thead>
+      <tbody>{% for r in top10 %}
+        <tr><td>{{ r.tgl }}</td><td>{{ r.remark }}</td><td class="n">{{ r.mag|angka(1) }}</td><td class="n">{{ r.depth }}</td></tr>
+      {% endfor %}</tbody>
+    </table></div>
+  </section>
+</div>
+{% endif %}
+{% endblock %}

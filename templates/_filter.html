@@ -1,0 +1,11 @@
+<form class="filter" method="get">
+  <label for="dari">Tahun</label>
+  <select name="dari" id="dari">
+    {% for y in filt.years %}<option value="{{ y }}" {{ 'selected' if y==filt.dari }}>{{ y }}</option>{% endfor %}
+  </select>
+  <label for="sampai">sampai</label>
+  <select name="sampai" id="sampai">
+    {% for y in filt.years %}<option value="{{ y }}" {{ 'selected' if y==filt.sampai }}>{{ y }}</option>{% endfor %}
+  </select>
+  <button type="submit">Terapkan</button>
+</form>

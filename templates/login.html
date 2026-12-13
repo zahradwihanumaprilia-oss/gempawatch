@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Masuk · GempaWatch</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="login-page">
+    <section class="login-art">
+      <div class="brand">
+        <span class="logo"><svg viewBox="0 0 34 20" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 10h6l3-8 5 16 4-12 3 4h11"/></svg></span>
+        GempaWatch
+      </div>
+      <div>
+        <h2>Pantau gempa bumi Indonesia</h2>
+        <p>Indonesia berada di pertemuan tiga lempeng tektonik. Lihat sebaran, pola, dan temuan dari data gempa 2008 sampai 2023.</p>
+        <svg class="wave" viewBox="0 0 700 120" aria-hidden="true">
+          <line x1="0" y1="60" x2="700" y2="60"/>
+          <path d="M0 60H40l15-2 10 4 15-22 12 50 12-70 14 80 12-50 12 16 18-6h100l15-3 15 6 15-12 13 26 12-14h150l15-2 10 6 15-30 14 66 14-52 12 16h140"/>
+        </svg>
+      </div>
+    </section>
+
+    <section class="login-form">
+      <form class="login-box" method="post">
+        <h1>Masuk</h1>
+        <p class="hint">Gunakan akun Anda untuk membuka dashboard.</p>
+        {% with msgs = get_flashed_messages(with_categories=true) %}
+          {% for cat, m in msgs %}<div class="flash {{ cat }}" role="alert" style="margin-top:14px">{{ m }}</div>{% endfor %}
+        {% endwith %}
+        <label class="field" for="username">Username
+          <input type="text" id="username" name="username" autocomplete="username" required autofocus></label>
+        <label class="field" for="password">Password
+          <input type="password" id="password" name="password" autocomplete="current-password" required></label>
+        <button type="submit">Masuk</button>
+      </form>
+    </section>
+  </div>
+</body>
+</html>

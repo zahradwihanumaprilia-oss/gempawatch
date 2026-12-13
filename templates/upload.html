@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Upload data{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>Upload data</h1><p>Ganti data yang dipakai seluruh halaman dengan file CSV baru.</p></div></div>
+
+<div class="grid g2">
+  <section class="card">
+    <h3>Unggah file CSV</h3>
+    <p class="hint">Maksimal 60 MB. Kolom lain (mis. strike, dip, rake) akan dibuang otomatis.</p>
+    <form method="post" enctype="multipart/form-data">
+      <input type="file" name="file" accept=".csv" required>
+      <p><button type="submit">Unggah dan proses</button></p>
+    </form>
+    <p class="hint">Kolom wajib: {% for k in kolom %}<code>{{ k }}</code> {% endfor %}</p>
+  </section>
+  <section class="card">
+    <h3>Data yang sedang aktif</h3>
+    {% if info %}
+      <p>{{ info.baris|angka }} baris, tercatat {{ info.dari.strftime('%d-%m-%Y') }} sampai {{ info.sampai.strftime('%d-%m-%Y') }}.</p>
+    {% else %}
+      <p class="hint">Belum ada data.</p>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}

@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}EDA{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div><h1>Eksplorasi Data (EDA)</h1><p>Struktur, sebaran, dan pola data gempa.</p></div>
+  {% if has_data %}{% include "_filter.html" %}{% endif %}
+</div>
+
+{% if not has_data %}{% include "_empty.html" %}{% else %}
+<div class="grid g2">
+  <section class="card">
+    <h3>Statistik deskriptif</h3>
+    <p class="hint">{{ n_rows|angka }} baris, {{ n_cols }} kolom pada periode terpilih.</p>
+    <div class="scroll"><table class="tbl">
+      <thead><tr><th>Kolom</th><th class="n">Rata-rata</th><th class="n">Std</th><th class="n">Min</th><th class="n">Median</th><th class="n">Maks</th></tr></thead>
+      <tbody>{% for r in desc %}
+        <tr><td>{{ r.kolom }}</td><td class="n">{{ r['mean']|angka(2) }}</td><td class="n">{{ r['std']|angka(2) }}</td>
+            <td class="n">{{ r['min']|angka(2) }}</td><td class="n">{{ r['50%']|angka(2) }}</td><td class="n">{{ r['max']|angka(2) }}</td></tr>
+      {% endfor %}</tbody>
+    </table></div>
+  </section>
+  <section class="card">
+    <h3>Nilai kosong (missing value)</h3>
+    <p class="hint">Jumlah sel kosong tiap kolom setelah pembersihan.</p>
+    <div class="scroll"><table class="tbl">
+      <thead><tr><th>Kolom</th><th class="n">Jumlah kosong</th></tr></thead>
+      <tbody>{% for r in missing %}<tr><td>{{ r.kolom }}</td><td class="n">{{ r.jumlah|angka }}</td></tr>{% endfor %}</tbody>
+    </table></div>
+  </section>
+</div>
+
+<div class="grid g2 stack">
+  <section class="card"><h3>Distribusi magnitudo</h3><p class="hint">Sebagian besar gempa berkekuatan kecil sampai sedang.</p><div id="chart-hist_mag" class="chart"></div></section>
+  <section class="card"><h3>Distribusi kedalaman</h3><p class="hint">Banyak gempa tercatat di kedalaman dangkal.</p><div id="chart-hist_depth" class="chart"></div></section>
+  <section class="card"><h3>Kategori kekuatan</h3><p class="hint">Kecil &lt; 3,0 · Sedang 3,0–3,9 · Kuat ≥ 4,0</p><div id="chart-kategori" class="chart"></div></section>
+  <section class="card"><h3>Kedalaman vs magnitudo</h3><p class="hint">Sampel acak hingga 5.000 titik.</p><div id="chart-depth_mag" class="chart"></div></section>
+  <section class="card"><h3>10 wilayah paling sering gempa</h3><p class="hint">Berdasarkan kolom keterangan lokasi.</p><div id="chart-wilayah" class="chart"></div></section>
+  <section class="card"><h3>Gempa per bulan</h3><p class="hint">Gabungan seluruh tahun pada periode terpilih.</p><div id="chart-bulan" class="chart"></div></section>
+</div>
+{% endif %}
+{% endblock %}

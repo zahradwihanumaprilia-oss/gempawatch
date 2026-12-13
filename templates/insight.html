@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Insight{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div><h1>Insight</h1><p>Temuan utama yang dihitung otomatis dari data.</p></div>
+  {% if has_data %}{% include "_filter.html" %}{% endif %}
+</div>
+
+{% if not has_data %}{% include "_empty.html" %}{% else %}
+<div class="insights">
+  {% for it in items %}
+  <article class="card"><h3>{{ it.judul }}</h3><p>{{ it.isi }}</p></article>
+  {% endfor %}
+</div>
+
+<section class="card stack">
+  <h3>Gempa M ≥ 5 per tahun</h3>
+  <p class="hint">Gempa berkekuatan besar tercatat lebih konsisten dibanding gempa kecil.</p>
+  <div id="chart-kuat" class="chart"></div>
+</section>
+
+<div class="note"><strong>Catatan:</strong> {{ catatan }}</div>
+{% endif %}
+{% endblock %}
